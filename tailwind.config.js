@@ -2,22 +2,19 @@ const plugin = require("tailwindcss/plugin");
 const colors = require("tailwindcss/colors");
 
 module.exports = {
-  purge: {
-    enabled: true,
-    content: [
-      "./public/**/*.html",
-      "./public/*.html",
-      "./src/**/*.js",
-      "./src/*.js",
-      "./src/**/*.html",
-      "./src/*.html",
-      "./public/**/*.js",
-      "./public/*.js",
-    ],
-    options: {
-      safelist: [],
-    },
-  },
+  content: [
+    "./public/**/*.html",
+    "./public/*.html",
+    "./src/**/*.{js,jsx,ts,tsx}", // Include all JS/JSX files in src
+    "./src/*.js",
+    "./src/**/*.html",
+    "./src/*.html",
+    "./public/**/*.js",
+    "./public/*.js",
+    "./layouts/**/*.{js,jsx,ts,tsx}", // Include layouts directory
+    "./views/**/*.{js,jsx,ts,tsx}", // Include views directory
+    "./assets/**/*.{js,jsx,ts,tsx}", // Include assets directory if needed
+  ],
   theme: {
     colors: {
       ...colors,
