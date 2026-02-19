@@ -1,21 +1,14 @@
-# Utiliser la bonne version de Node
-FROM node:16.14.2-alpine
-
-# Définir le répertoire de travail
+# ===== STAGE 1 : build =====
+FROM node:16.14.2-alpine AS build
 WORKDIR /app
-
-
-# Copier package.json et package-lock.json
 COPY package*.json ./
-
-# Installer les dépendances
 RUN npm install
-
-# Copier le reste du code source
 COPY . .
+RUN npm run build
 
-# Exposer le port par défaut de React
-EXPOSE 3000
-
-# Démarrer l'application
-CMD ["npm", "start"]
+# ===== STAGE 2 : production =====
+FROM nginx:alpine
+COPY --from=build /app/build /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+#mapping volume for development
